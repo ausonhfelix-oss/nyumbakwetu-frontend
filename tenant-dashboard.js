@@ -952,7 +952,7 @@ window.nendaPicha = function (dot, index) {
 };
 
 // ==========================================
-// HESABU IDADI YA NYUMBA KWA KILA AINA
+// HESABU IDADI YA NYUMBA (Inavumilia makosa yote)
 // ==========================================
 function sasishaIdadiYaNyumba(nyumbaZote) {
   var counts = {
@@ -965,22 +965,40 @@ function sasishaIdadiYaNyumba(nyumbaZote) {
     viwanja: 0
   };
 
-  // Pitia kila nyumba iliyopo kwenye database
   nyumbaZote.forEach(function (n) {
-    // Hesabu kwa Lengo (Kupanga au Kuuza)
-    if (n.lengo === "kupanga") counts.kupanga++;
-    if (n.lengo === "kuuza") counts.kuuza++;
+    // 1. Badilisha maneno yote kuwa herufi ndogo (lowercase) ili tusikose
+    var lengo = (n.lengo || "").toLowerCase().trim();
+    var aina = (n.aina || "").toLowerCase().trim();
 
-    // Hesabu kwa Aina (Aina inaweza kuwa na herufi kubwa au ndogo)
-    var aina = (n.aina || "").toLowerCase();
-    if (aina.includes("apartment")) counts.apartment++;
-    if (aina.includes("single")) counts.single++;
-    if (aina.includes("hostel")) counts.hostel++;
-    if (aina.includes("biashara")) counts.biashara++;
-    if (aina.includes("kiwanja") || aina.includes("viwanja")) counts.viwanja++;
+    // 2. Hesabu Kupanga (Inakagua lengo au aina)
+    if (lengo === "kupanga" || lengo.includes("panga") || aina.includes("panga")) {
+      counts.kupanga++;
+    }
+    
+    // 3. Hesabu Kuuza (Inakagua lengo au aina)
+    if (lengo === "kuuza" || lengo.includes("uza") || aina.includes("uza")) {
+      counts.kuuza++;
+    }
+
+    // 4. Hesabu kwa Aina (Tumia 'includes' ili ikamate hata kama kuna 's' mwishoni)
+    if (aina.includes("apartment") || aina.includes("ghorofa")) {
+      counts.apartment++;
+    }
+    if (aina.includes("single")) {
+      counts.single++;
+    }
+    if (aina.includes("hostel")) {
+      counts.hostel++;
+    }
+    if (aina.includes("biashara") || aina.includes("commercial") || aina.includes("duka")) {
+      counts.biashara++;
+    }
+    if (aina.includes("kiwanja") || aina.includes("viwanja") || aina.includes("shamba")) {
+      counts.viwanja++;
+    }
   });
 
-  // Weka namba kwenye HTML (Kama element ipo)
+  // 5. Weka namba kwenye HTML
   var elKupanga = document.getElementById("countKupanga");
   if (elKupanga) elKupanga.textContent = counts.kupanga + " listings";
 
