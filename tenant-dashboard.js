@@ -950,5 +950,57 @@ window.nendaPicha = function (dot, index) {
     dots[i].classList.toggle("active", i === index);
   }
 };
+
+// ==========================================
+// HESABU IDADI YA NYUMBA KWA KILA AINA
+// ==========================================
+function sasishaIdadiYaNyumba(nyumbaZote) {
+  var counts = {
+    kupanga: 0,
+    kuuza: 0,
+    apartment: 0,
+    single: 0,
+    hostel: 0,
+    biashara: 0,
+    viwanja: 0
+  };
+
+  // Pitia kila nyumba iliyopo kwenye database
+  nyumbaZote.forEach(function (n) {
+    // Hesabu kwa Lengo (Kupanga au Kuuza)
+    if (n.lengo === "kupanga") counts.kupanga++;
+    if (n.lengo === "kuuza") counts.kuuza++;
+
+    // Hesabu kwa Aina (Aina inaweza kuwa na herufi kubwa au ndogo)
+    var aina = (n.aina || "").toLowerCase();
+    if (aina.includes("apartment")) counts.apartment++;
+    if (aina.includes("single")) counts.single++;
+    if (aina.includes("hostel")) counts.hostel++;
+    if (aina.includes("biashara")) counts.biashara++;
+    if (aina.includes("kiwanja") || aina.includes("viwanja")) counts.viwanja++;
+  });
+
+  // Weka namba kwenye HTML (Kama element ipo)
+  var elKupanga = document.getElementById("countKupanga");
+  if (elKupanga) elKupanga.textContent = counts.kupanga + " listings";
+
+  var elKuuza = document.getElementById("countKuuza");
+  if (elKuuza) elKuuza.textContent = counts.kuuza + " listings";
+
+  var elApartment = document.getElementById("countApartments");
+  if (elApartment) elApartment.textContent = counts.apartment + " listings";
+
+  var elSingle = document.getElementById("countSingle");
+  if (elSingle) elSingle.textContent = counts.single + " listings";
+
+  var elHostel = document.getElementById("countHostel");
+  if (elHostel) elHostel.textContent = counts.hostel + " listings";
+
+  var elBiashara = document.getElementById("countBiashara");
+  if (elBiashara) elBiashara.textContent = counts.biashara + " listings";
+
+  var elViwanja = document.getElementById("countViwanja");
+  if (elViwanja) elViwanja.textContent = counts.viwanja + " listings";
+}
   console.log("tenant-dashboard.js imepakiwa!");
 });
