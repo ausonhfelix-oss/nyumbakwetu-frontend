@@ -574,7 +574,7 @@ function safishaAina(aina) {
       modal = document.createElement("div");
       modal.id = "msaadaModal";
       modal.style.cssText = "position:fixed;top:0;left:0;width:100%;height:100%;background:rgba(0,0,0,0.6);z-index:9999;display:flex;align-items:center;justify-content:center;padding:20px;";
-      modal.innerHTML = '<div style="background:white;border-radius:16px;max-width:600px;width:100%;max-height:85vh;overflow-y:auto;padding:24px;"><div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:20px;"><h2 style="margin:0;color:#1a5c2e;">Msaada</h2><button onclick="document.getElementById(\'msaadaModal\').remove()" style="background:none;border:none;font-size:24px;cursor:pointer;color:#888;">✕</button></div><p style="text-align:center;color:#666;">Wasiliana nasi: 0712345678</p></div>';
+      modal.innerHTML = '<div style="background:white;border-radius:16px;max-width:600px;width:100%;max-height:85vh;overflow-y:auto;padding:24px;"><div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:20px;"><h2 style="margin:0;color:#1a5c2e;">Msaada</h2><button onclick="document.getElementById(\'msaadaModal\').remove()" style="background:none;border:none;font-size:24px;cursor:pointer;color:#888;">✕</button></div><p style="text-align:center;color:#666;">Wasiliana nasi: 0710786825</p></div>';
       document.body.appendChild(modal);
     }
   }
