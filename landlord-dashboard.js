@@ -78,17 +78,23 @@ document.addEventListener("DOMContentLoaded", function () {
   }
 
   // ==========================================
-  // 5. SAFISHA AINA
-  // ==========================================
-  function safishaAina(aina) {
-    if (!aina) return "Nyumba";
-    if (aina.indexOf("Apartment") !== -1) return "Apartment";
-    if (aina.indexOf("Hosteli") !== -1) return "Hostel";
-    if (aina.indexOf("Single") !== -1) return "Single Room";
-    if (aina.indexOf("Commercial") !== -1) return "Biashara";
-    if (aina.indexOf("Nyumba") !== -1) return "Nyumba";
-    return "Nyumba";
-  }
+// 5. SAFISHA AINA
+// ==========================================
+function safishaAina(aina) {
+  if (!aina) return "Nyumba";
+  
+  // Badilisha maneno kuwa herufi ndogo ili tusikose
+  var a = aina.toLowerCase();
+
+  if (a.includes("apartment")) return "Apartment";
+  if (a.includes("hosteli") || a.includes("hostel")) return "Hostel";
+  if (a.includes("single")) return "Single Room";
+  if (a.includes("biashara") || a.includes("commercial") || a.includes("duka")) return "Biashara";
+  if (a.includes("kiwanja") || a.includes("viwanja") || a.includes("shamba")) return "Kiwanja";
+  if (a.includes("nyumba")) return "Nyumba";
+  
+  return "Nyumba"; // Kama haijulikani, iwe Nyumba
+}
 
   // ==========================================
   // 6. TUMA NYUMBA KWA API
