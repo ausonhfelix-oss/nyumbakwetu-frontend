@@ -1,4 +1,4 @@
-const CACHE_NAME = 'nyumbakwetu-v2'; // Tumeongeza v2 kuonyesha ni mpya
+const CACHE_NAME = 'nyumbakwetu-v3'; // Tumeongeza v3 kuonyesha ni mpya
 const urlsToCache = [
   '/',
   '/index.html',

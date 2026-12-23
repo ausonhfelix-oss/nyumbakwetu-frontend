@@ -1,4 +1,4 @@
-// script.js - NyumbaKwetu (Complete)
+// script.js - NyumbaKwetu (Complete + AINA ZA NYUMBA + Badge Dalali)
 var API_URL = "https://nyumbakwetu-backend.vercel.app/api";
 
 var locationInput = document.getElementById("location");
@@ -10,7 +10,7 @@ var propertyList = document.getElementById("orodhaYaNyumba") || document.querySe
 
 
 // ==========================================
-// 0. SAFISHA AINA / LENGO LA NYUMBA
+// 0. SAFISHA AINA / LENGO
 // ==========================================
 function safishaAina(aina) {
   var val = (aina || "").toString().toLowerCase().trim();
@@ -26,7 +26,7 @@ function safishaAina(aina) {
 
 
 // ==========================================
-// 1. ONYESHA NYUMBA (NA SLIDESHOW)
+// 1. ONYESHA NYUMBA (NA SLIDESHOW + BADGE DALALI)
 // ==========================================
 function onyeshaNyumba(nyumba) {
   if (!propertyList) return;
@@ -69,9 +69,10 @@ function onyeshaNyumba(nyumba) {
       parking = '<span><i class="fa-solid fa-car"></i> Parking</span>';
     }
 
+    // ✅ BADGE DALALI ILIYOREKEBISHWA
     var badgeDalali = "";
-    if (n.mmilikiAina === "dalali") {
-      badgeDalali = '<span style="background:#f59e0b; color:#fff; padding:4px 8px; border-radius:4px; font-size:11px; margin-left:5px;">DALALI</span>';
+    if ((n.mmilikiAina || "").toString().toLowerCase().trim() === "dalali") {
+      badgeDalali = '<span style="background:#f59e0b; color:#fff; padding:4px 8px; border-radius:4px; font-size:11px; margin-left:5px; display:inline-block; vertical-align:middle;">DALALI</span>';
     }
 
     var card = document.createElement("article");
@@ -82,7 +83,7 @@ function onyeshaNyumba(nyumba) {
     card.setAttribute("data-tag", tag.toLowerCase());
     card.setAttribute("data-price", beiRaw);
     card.setAttribute("data-rooms", n.vyumba || 0);
-    card.setAttribute("data-location", (n.mkoa || "") + " " + (n.eneo || ""));
+    card.setAttribute("data-location", ((n.mkoa || "") + " " + (n.eneo || "")).toLowerCase());
 
     card.onclick = (function(cardId) {
       return function() {
@@ -110,26 +111,26 @@ function onyeshaNyumba(nyumba) {
       '</div>';
 
     var html = '';
-    html += '<div class="property-image">';
-    html += slideshowHtml;
-    html += '<span class="' + tagClass + '">' + tag + '</span>';
-    html += '<button class="favorite-btn" data-id="' + id + '" onclick="event.stopPropagation();">';
-    html += '<i class="fa-regular fa-heart"></i>';
-    html += '</button>';
-    html += '</div>';
+    html = html + '<div class="property-image">';
+    html = html + slideshowHtml;
+    html = html + '<span class="' + tagClass + '">' + tag + '</span>';
+    html = html + '<button class="favorite-btn" data-id="' + id + '" onclick="event.stopPropagation();">';
+    html = html + '<i class="fa-regular fa-heart"></i>';
+    html = html + '</button>';
+    html = html + '</div>';
 
-    html += '<div class="property-info">';
-    html += '<h3>' + (n.jina || "Nyumba") + badgeDalali + '</h3>';
-    html += '<p class="property-location">';
-    html += '<i class="fa-solid fa-location-dot"></i> ' + (n.eneo || "") + ', ' + (n.mkoa || "");
-    html += '</p>';
-    html += '<strong class="property-price">' + bei + '</strong>';
-    html += '<div class="property-details">';
-    html += '<span><i class="fa-solid fa-bed"></i> ' + (n.vyumba || 0) + ' Vyumba</span>';
-    html += '<span><i class="fa-solid fa-bath"></i> ' + (n.bafu || 0) + ' Bafu</span>';
-    html += parking;
-    html += '</div>';
-    html += '</div>';
+    html = html + '<div class="property-info">';
+    html = html + '<h3>' + (n.jina || "Nyumba") + badgeDalali + '</h3>';
+    html = html + '<p class="property-location">';
+    html = html + '<i class="fa-solid fa-location-dot"></i> ' + (n.eneo || "") + ', ' + (n.mkoa || "");
+    html = html + '</p>';
+    html = html + '<strong class="property-price">' + bei + '</strong>';
+    html = html + '<div class="property-details">';
+    html = html + '<span><i class="fa-solid fa-bed"></i> ' + (n.vyumba || 0) + ' Vyumba</span>';
+    html = html + '<span><i class="fa-solid fa-bath"></i> ' + (n.bafu || 0) + ' Bafu</span>';
+    html = html + parking;
+    html = html + '</div>';
+    html = html + '</div>';
 
     card.innerHTML = html;
     propertyList.appendChild(card);
@@ -215,7 +216,7 @@ function filterProperties() {
       noResults = document.createElement("p");
       noResults.id = "noResultsMessage";
       noResults.style.cssText = "text-align:center;padding:30px;color:#888;width:100%;";
-      noResults.textContent = "Hakuna nyumba inayolingana na kichujio hiki.";
+      noResults.textContent = "Hakuna nyumba inayolingana.";
       propertyList.appendChild(noResults);
     }
   } else if (noResults) {
@@ -325,14 +326,7 @@ window.nendaPicha = function(dot, index) {
 // ==========================================
 // 6. SEARCH & FILTER LISTENERS
 // ==========================================
-if (searchButton) {
-  searchButton.addEventListener("click", function() {
-    if (sehemuMaudhui) sehemuMaudhui.style.display = "none";
-    if (sehemuNyumba) sehemuNyumba.style.display = "block";
-    filterProperties();
-    if (sehemuNyumba) sehemuNyumba.scrollIntoView({ behavior: "smooth" });
-  });
-}
+if (searchButton) searchButton.addEventListener("click", filterProperties);
 if (locationInput) locationInput.addEventListener("input", filterProperties);
 if (houseTypeSelect) houseTypeSelect.addEventListener("change", filterProperties);
 if (priceSelect) priceSelect.addEventListener("change", filterProperties);
@@ -349,7 +343,7 @@ document.addEventListener("DOMContentLoaded", function () {
     headerAkaunti.addEventListener("click", function () {
       var mtumiajiStr = localStorage.getItem("mtumiaji");
       if (!mtumiajiStr) {
-        window.location.href = "login.html";
+        // window.location.href = "login.html";
         return;
       }
       var mtumiaji = JSON.parse(mtumiajiStr);
@@ -375,7 +369,8 @@ if (navTafuta) {
     var searchBox = document.querySelector(".search-box");
     if (searchBox) {
       searchBox.scrollIntoView({ behavior: "smooth" });
-      if (locationInput) locationInput.focus();
+      var locInput = document.getElementById("location");
+      if (locInput) locInput.focus();
     }
   });
 }
@@ -438,7 +433,7 @@ if (navWekaNyumba) {
     var mtumiaji = JSON.parse(mtumiajiStr);
     if (mtumiaji.aina === "tenant") {
       e.preventDefault();
-      alert("Wewe ni Mpangaji. Samahani jisajili kama mpangishaji.");
+      alert("Wewe ni Mpangaji. samahani jisajili kama mpangishaji.");
       window.location.href = "login.html";
       return;
     }
@@ -447,185 +442,81 @@ if (navWekaNyumba) {
 
 
 // ==========================================
-// 12. MENU ZA JUU, AINA ZA NYUMBA NA MIJI (LIVE FILTER)
+// 12. AINA ZA NYUMBA (KADI 7) - BONYEZA KUCHUJA
 // ==========================================
-var sehemuNyumba = document.getElementById("sehemuNyumba");
-var kichwaNyumba = document.getElementById("kichwaNyumba");
-var sehemuMaudhui = document.getElementById("sehemuMaudhui");
-var kichwaMaudhui = document.getElementById("kichwaMaudhui");
-var maudhuiYaNdani = document.getElementById("maudhuiYaNdani");
-
-function wekaActiveNav(link) {
-  var links = document.querySelectorAll(".desktop-nav a");
-  links.forEach(function (a) { a.classList.remove("active"); });
-  if (link) link.classList.add("active");
-}
-
-function onyeshaMaudhui(title, htmlContent) {
-  if (sehemuNyumba) sehemuNyumba.style.display = "none";
-  if (sehemuMaudhui) {
-    sehemuMaudhui.style.display = "block";
-    if (kichwaMaudhui) kichwaMaudhui.textContent = title;
-    if (maudhuiYaNdani) maudhuiYaNdani.innerHTML = htmlContent;
-    sehemuMaudhui.scrollIntoView({ behavior: "smooth" });
-  }
-}
-
-function onyeshaKundiLaNyumba(filterValue, link) {
-  if (sehemuMaudhui) sehemuMaudhui.style.display = "none";
-  if (sehemuNyumba) sehemuNyumba.style.display = "block";
-
-  // Reset vichujio vingine ili nyumba zote za kundi hilo zionekane
-  if (locationInput) locationInput.value = "";
-  if (priceSelect) priceSelect.value = "";
-  if (roomsSelect) roomsSelect.value = "";
-  if (houseTypeSelect) houseTypeSelect.value = filterValue || "";
-
-  filterProperties();
-
-  if (kichwaNyumba) {
-    if (filterValue === "kupanga") kichwaNyumba.textContent = "NYUMBA ZA KUPANGA";
-    else if (filterValue === "kuuza") kichwaNyumba.textContent = "NYUMBA ZA KUUZA";
-    else if (filterValue === "apartments") kichwaNyumba.textContent = "APARTMENTS";
-    else if (filterValue === "single") kichwaNyumba.textContent = "SINGLE ROOMS";
-    else if (filterValue === "hostel") kichwaNyumba.textContent = "HOSTEL";
-    else if (filterValue === "biashara") kichwaNyumba.textContent = "MAJENGO YA BIASHARA";
-    else if (filterValue === "viwanja") kichwaNyumba.textContent = "VIWANJA";
-    else kichwaNyumba.textContent = "NYUMBA ZINAZOPENDWA";
-  }
-
-  wekaActiveNav(link);
-  if (sehemuNyumba) sehemuNyumba.scrollIntoView({ behavior: "smooth" });
-}
-
 document.addEventListener("DOMContentLoaded", function () {
 
-  // 1. Menu za juu (Desktop Nav)
-  var navLinks = document.querySelectorAll(".desktop-nav a");
-  navLinks.forEach(function (link) {
-    link.addEventListener("click", function (e) {
-      e.preventDefault();
-      var filter = this.getAttribute("data-filter");
+  var kichwaNyumba = document.getElementById("kichwaNyumba");
+  var sehemuNyumba = document.getElementById("sehemuNyumba");
 
-      if (filter === "nyumbani" || !filter) {
+  document.querySelectorAll(".type-card").forEach(function (card) {
+    card.style.cursor = "pointer";
+
+    card.addEventListener("click", function () {
+      var filter = this.getAttribute("data-filter");
+      if (!filter) return;
+
+      if (locationInput) locationInput.value = "";
+      if (priceSelect) priceSelect.value = "";
+      if (roomsSelect) roomsSelect.value = "";
+      if (houseTypeSelect) houseTypeSelect.value = filter;
+
+      filterProperties();
+
+      if (kichwaNyumba) {
+        if (filter === "kupanga") kichwaNyumba.textContent = "NYUMBA ZA KUPANGA";
+        else if (filter === "kuuza") kichwaNyumba.textContent = "NYUMBA ZA KUUZA";
+        else if (filter === "apartments") kichwaNyumba.textContent = "APARTMENTS";
+        else if (filter === "single") kichwaNyumba.textContent = "SINGLE ROOMS";
+        else if (filter === "hostel") kichwaNyumba.textContent = "HOSTEL";
+        else if (filter === "biashara") kichwaNyumba.textContent = "MAJENGO YA BIASHARA";
+        else if (filter === "viwanja") kichwaNyumba.textContent = "VIWANJA";
+      }
+
+      if (sehemuNyumba) {
+        sehemuNyumba.scrollIntoView({ behavior: "smooth" });
+      }
+    });
+  });
+
+  // "Ona zote" kwenye AINA ZA NYUMBA & NYUMBA ZINAZOPENDWA
+  ["onaZoteAina", "viewAllProperties"].forEach(function (id) {
+    var el = document.getElementById(id);
+    if (el) {
+      el.addEventListener("click", function (e) {
+        e.preventDefault();
         if (locationInput) locationInput.value = "";
         if (houseTypeSelect) houseTypeSelect.value = "";
         if (priceSelect) priceSelect.value = "";
         if (roomsSelect) roomsSelect.value = "";
-        if (sehemuMaudhui) sehemuMaudhui.style.display = "none";
-        if (sehemuNyumba) sehemuNyumba.style.display = "block";
-        if (kichwaNyumba) kichwaNyumba.textContent = "NYUMBA ZINAZOPENDWA";
+        if (kichwaNyumba) kichwaNyumba.textContent = "NYUMBA ZOTE";
         filterProperties();
-        wekaActiveNav(this);
-        window.scrollTo({ top: 0, behavior: "smooth" });
-      } 
-      else if (filter === "kupanga" || filter === "kuuza") {
-        onyeshaKundiLaNyumba(filter, this);
-      } 
-      else if (filter === "mawakala") {
-        wekaActiveNav(this);
-        onyeshaMaudhui(
-          "MAWAKALA WETU",
-          '<div style="display:flex;flex-wrap:wrap;gap:20px;">' +
-            '<div style="flex:1;min-width:250px;background:#f8fafc;padding:20px;border-radius:12px;border:1px solid #e2e8f0;">' +
-              '<h3 style="margin-bottom:8px;color:#1a5c2e;"><i class="fa-solid fa-user-tie"></i> Mawakala wa Kuaminika</h3>' +
-              '<p>Ukiwa na nyumba ya kupanga au ya kuuza, wasiliana na mawakala wetu waliohakikiwa katika mikoa mbalimbali. Nyumba zilizowekwa na mawakala zina alama ya <strong>DALALI</strong> kwenye kadi zao.</p>' +
-            '</div>' +
-            '<div style="flex:1;min-width:250px;background:#f8fafc;padding:20px;border-radius:12px;border:1px solid #e2e8f0;">' +
-              '<h3 style="margin-bottom:8px;color:#1a5c2e;"><i class="fa-solid fa-handshake"></i> Jiunge kama Dalali</h3>' +
-              '<p>Kama wewe ni dalali au wakala wa nyumba, jisajili kwenye akaunti yako na uanze kuweka nyumba zako ili kufikia wateja wengi zaidi kote Tanzania.</p>' +
-            '</div>' +
-          '</div>'
-        );
-      } 
-      else if (filter === "kuhusu") {
-        wekaActiveNav(this);
-        onyeshaMaudhui(
-          "KUHUSU SISI",
-          '<p><strong>NyumbaKwetu</strong> ni jukwaa la kisasa la kutafuta nyumba za kupanga, nyumba za kuuza, apartments, hostel, majengo ya biashara na viwanja Tanzania.</p>' +
-          '<p>Dhamira yetu ni kuunganisha wamiliki wa nyumba, mawakala na wapangaji au wanunuzi kwa njia rahisi, salama na ya kuaminika. Nyumba bora, maisha bora.</p>'
-        );
-      } 
-      else if (filter === "wasiliana") {
-        wekaActiveNav(this);
-        onyeshaMaudhui(
-          "WASILIANA NASI",
-          '<p><i class="fa-solid fa-phone" style="color:#1a5c2e;"></i> <strong>Simu:</strong> +255 700 000 000</p>' +
-          '<p><i class="fa-brands fa-whatsapp" style="color:#1a5c2e;"></i> <strong>WhatsApp:</strong> +255 700 000 000</p>' +
-          '<p><i class="fa-solid fa-envelope" style="color:#1a5c2e;"></i> <strong>Barua pepe:</strong> info@nyumbakwetu.co.tz</p>' +
-          '<p><i class="fa-solid fa-location-dot" style="color:#1a5c2e;"></i> <strong>Ofisi:</strong> Dodoma, Tanzania</p>'
-        );
-      } 
-      else {
-        onyeshaKundiLaNyumba(filter, this);
-      }
-    });
+        if (sehemuNyumba) sehemuNyumba.scrollIntoView({ behavior: "smooth" });
+      });
+    }
   });
 
-  // 2. AINA ZA NYUMBA (Kadi 7)
-  var typeCards = document.querySelectorAll(".type-card");
-  typeCards.forEach(function (card) {
-    var filter = card.getAttribute("data-filter");
-    card.style.cursor = "pointer";
-    card.addEventListener("click", function () {
-      if (filter === "kupanga" || filter === "kuuza") {
-        var navLink = document.querySelector('.desktop-nav a[data-filter="' + filter + '"]');
-        onyeshaKundiLaNyumba(filter, navLink);
-      } else {
-        onyeshaKundiLaNyumba(filter, null);
-      }
-    });
-  });
+});
 
-  // 3. ONA ZOTE (AINA ZA NYUMBA & NYUMBA ZINAZOPENDWA)
-  var onaZoteAina = document.getElementById("onaZoteAina");
-  var viewAllProperties = document.getElementById("viewAllProperties");
 
-  function rudishaNyumbaZote(e) {
-    if (e) e.preventDefault();
-    if (locationInput) locationInput.value = "";
-    if (houseTypeSelect) houseTypeSelect.value = "";
-    if (priceSelect) priceSelect.value = "";
-    if (roomsSelect) roomsSelect.value = "";
-    if (sehemuMaudhui) sehemuMaudhui.style.display = "none";
-    if (sehemuNyumba) sehemuNyumba.style.display = "block";
-    if (kichwaNyumba) kichwaNyumba.textContent = "NYUMBA ZOTE";
-    filterProperties();
-    wekaActiveNav(null);
-    if (sehemuNyumba) sehemuNyumba.scrollIntoView({ behavior: "smooth" });
-  }
-
-  if (onaZoteAina) onaZoteAina.addEventListener("click", rudishaNyumbaZote);
-  if (viewAllProperties) viewAllProperties.addEventListener("click", rudishaNyumbaZote);
-
-  // 4. MIJI MAARUFU
-  var citySpans = document.querySelectorAll(".popular-cities span");
-  citySpans.forEach(function (span) {
-    span.style.cursor = "pointer";
-    span.addEventListener("click", function () {
-      if (locationInput) locationInput.value = this.textContent.trim();
-      if (sehemuMaudhui) sehemuMaudhui.style.display = "none";
-      if (sehemuNyumba) sehemuNyumba.style.display = "block";
-      filterProperties();
-      if (sehemuNyumba) sehemuNyumba.scrollIntoView({ behavior: "smooth" });
-    });
-  });
-
-  // Pakia nyumba kwanza
+// ==========================================
+// 13. ANZISHA
+// ==========================================
+document.addEventListener("DOMContentLoaded", function() {
   chukuaNyumba();
 });
 
 
 // ==========================================
-// 13. APPLICATION CACHE (SERVICE WORKER)
+// 14. APPLICATION CACHE
 // ==========================================
 if ('serviceWorker' in navigator) {
-  window.addEventListener('load', function() {
+  window.addEventListener('load', () => {
     navigator.serviceWorker.register('/service-worker.js')
-      .then(function(registration) {
+      .then(registration => {
         console.log('Service Worker imesajiliwa vizuri');
       })
-      .catch(function(error) {
+      .catch(error => {
         console.log('Service Worker imeshindikana:', error);
       });
   });
